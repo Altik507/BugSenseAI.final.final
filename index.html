@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прайс-лист</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .pricing-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .pricing-plan {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-plan:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .plan-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .plan-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .free .plan-price {
+            color: #27ae60;
+        }
+
+        .pro .plan-price {
+            color: #e67e22;
+        }
+
+        .premium .plan-price {
+            color: #9b59b6;
+        }
+
+        .discount {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .plan-features li:before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .ai-powered {
+            font-size: 0.9em;
+            color: #777;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-table {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PRICE LIST</h1>
+        </div>
+
+        <div class="pricing-table">
+            <!-- Free-trial план -->
+            <div class="pricing-plan free">
+                <div class="plan-header">
+                    <div class="plan-name">Free-trial</div>
+                    <div class="plan-price">Free</div>
+                </div>
+                <ul class="plan-features">
+                    <li>First 5 usage is free</li>
+                </ul>
+                <div class="ai-powered">Powered by Deepseek, Gpt-5, Claude, Bugsense AI</div>
+            </div>
+
+            <!-- Pro-trial план -->
+            <div class="pricing-plan pro">
+                <div class="plan-header">
+                    <div class="plan-name">Pro-trial</div>
+                    <div class="plan-price">25%</div>
+                    <div class="discount">СКИДКА</div>
+                </div>
+                <ul class="plan-features">
+                    <li>12 responses per day</li>
+                    <li>High accuracy</li>
+                </ul>
+                <div class="ai-powered">Powered by Deepseek, Gpt-5, Claude, Bugsense AI</div>
+            </div>
+
+            <!-- Premium-trial план -->
+            <div class="pricing-plan premium">
+                <div class="plan-header">
+                    <div class="plan-name">Premium-trial</div>
+                    <div class="plan-price">40%</div>
+                    <div class="discount">СКИДКА</div>
+                </div>
+                <ul class="plan-features">
+                    <li>Unlimited responses</li>
+                    <li>99% accuracy</li>
+                    <li>Priority access to new features</li>
+                </ul>
+                <div class="ai-powered">Powered by Deepseek, Gpt-5, Claude, Bugsense AI</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
